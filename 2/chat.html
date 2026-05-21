@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شات الكابتن</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+
+
+  <main class="container page">
+    <section class="card">
+      <h2 class="page-title">تواصل مع الكابتن</h2>
+      <div id="chatStatus" class="card">
+        <p>سجل دخول أو أنشئ حساب لتبدأ محادثتك مع الكابتن.</p>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button id="chatLoginBtn" class="btn ghost">تسجيل دخول</button>
+          <button id="chatSignupBtn" class="btn primary">إنشاء حساب</button>
+        </div>
+      </div>
+
+      <div id="userChatPanel" class="chat-panel card hidden">
+        <div class="chat-panel-header">
+          <div>
+            <h3>الشات مع الكابتن</h3>
+            <p class="muted">اكتب رسالة وابدأ التواصل معه.</p>
+          </div>
+        </div>
+        <div id="userChatThread" class="chat-messages"></div>
+        <form id="userChatForm" class="chat-footer hidden">
+          <textarea id="userMessageText" placeholder="اكتب رسالتك..." required></textarea>
+          <button class="btn primary" type="submit">إرسال</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a href="diet.html" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>الدايت</span></a>
+    <a href="workouts.html" class="nav-item"><i class="fa-solid fa-dumbbell"></i><span>التمارين</span></a>
+    <a href="chat.html" class="nav-item active"><i class="fa-solid fa-comments"></i><span>الشات</span></a>
+    <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>التقدم</span></a>
+    <a href="subscriptions.html" class="nav-item"><i class="fa-solid fa-credit-card"></i><span>الاشتراكات</span></a>
+  </nav>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderUserChatPage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الاشتراكات - يوسف الحداد</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+
+  <main class="container page">
+    <h2 class="page-title">اختر خطتك</h2>
+    <section class="cards-grid">
+      <article class="card plan">
+        <h3>الخطة العادية</h3>
+        <p class="price">60 ج/شهر</p>
+        <ul>
+          <li>خطط دايت قياسية</li>
+          <li>وصول جزئي للتمارين</li>
+          <li>دعم عبر الرسائل</li>
+        </ul>
+        <button class="btn primary" onclick="startSubscription('basic')">اشترك الآن</button>
+      </article>
+
+      <article class="card plan featured">
+        <h3>الخطة الاحترافية</h3>
+        <p class="price">150 ج/شهر</p>
+        <ul>
+          <li>خطط دايت مخصصة</li>
+          <li>وصول كامل للتمارين</li>
+          <li>متابعة شهرية مع المدرب</li>
+        </ul>
+        <button class="btn primary" onclick="startSubscription('pro')">اشترك الآن</button>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>طريقة الدفع</h3>
+      <p>ادفع عبر Vodafone Cash إلى الرقم التالي:</p>
+      <div class="vodafone">0111 222 333</div>
+      <p>بعد التحويل ارفع صورة الحوالة في الدردشة أدناه أو في لوحة التحكم.</p>
+
+      <div class="chat-upload">
+        <input type="file" id="transferImage" accept="image/*" />
+        <textarea id="transferMessage" placeholder="اكتب رسالة..."></textarea>
+        <button class="btn" id="sendTransfer">إرسال</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a href="diet.html" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>الدايت</span></a>
+    <a href="workouts.html" class="nav-item"><i class="fa-solid fa-dumbbell"></i><span>التمارين</span></a>
+    <a href="chat.html" class="nav-item"><i class="fa-solid fa-comments"></i><span>الشات</span></a>
+    <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>التقدم</span></a>
+    <a href="subscriptions.html" class="nav-item active"><i class="fa-solid fa-credit-card"></i><span>الاشتراكات</span></a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
