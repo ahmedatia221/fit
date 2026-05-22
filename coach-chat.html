@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الشات - لوحة الكابتن</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl" class="admin">
+  <header class="top-header">
+    <div class="auth"><a class="logo">لوحة الكابتن</a></div>
+  </header>
+  <nav class="admin-nav">
+    <a href="coach.html">الرئيسية</a>
+    <a href="coach-users.html">المستخدمين</a>
+    <a href="coach-workouts.html">التمارين</a>
+    <a href="coach-diets.html">الدايت</a>
+    <a href="coach-payments.html">صور التحويل</a>
+    <a href="coach-chat.html" class="active">الشات</a>
+    <a href="index.html">العودة للرئيسية</a>
+  </nav>
+
+  <main class="dashboard container">
+    <section class="card">
+      <h2>الشات مع العملاء</h2>
+      <div class="chat-dashboard-grid">
+        <div class="chat-users card">
+          <div class="chat-users-header">
+            <div>
+              <h3>العملاء</h3>
+              <p class="muted">اختر عميل لتبدأ الدردشة</p>
+            </div>
+            <button class="btn ghost">جديد</button>
+          </div>
+          <div class="chat-search">
+            <input type="search" placeholder="ابحث عن عميل" id="chatSearch" />
+          </div>
+          <div id="usersList"></div>
+        </div>
+
+        <div id="chatPanel" class="chat-panel hidden card">
+          <div class="chat-panel-header">
+            <div>
+              <h3 id="chatPanelTitle">الشات مع العميل</h3>
+              <p id="chatPanelSubtitle" class="muted">اضغط على اسم العميل لفتح المحادثة.</p>
+            </div>
+            <button id="closeChatPanel" class="btn ghost">إغلاق</button>
+          </div>
+          <div id="chatThread" class="chat-messages"></div>
+          <form id="adminChatForm" class="chat-footer">
+            <textarea id="adminReplyText" placeholder="اكتب رد الكابتن..."></textarea>
+            <button class="btn primary" type="submit">إرسال</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

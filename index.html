@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>يوسف الحداد - Fitness</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body dir="rtl">
+
+  <header class="top-header">
+    <a href="index.html" class="logo"><i class="fa-solid fa-heart-pulse"></i> يوغا فتنس</a>
+    <div class="auth">
+      <button id="accountBtn" class="btn ghost hidden">حسابي</button>
+      <button id="logoutBtn" class="btn ghost hidden">تسجيل خروج</button>
+      <button id="loginBtn" class="btn ghost">تسجيل دخول</button>
+      <button id="signupBtn" class="btn primary">إنشاء حساب</button>
+    </div>
+  </header>
+  <div class="header-tools">
+    <button id="headerChatBtn" class="btn ghost">الشات</button>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="title">ابدأ رحلة التغيير اليوم</h1>
+        <p class="subtitle">خطوتك الأولى نحو نسخة أقوى وأكثر صحة من نفسك — سنرافقك كل خطوة.</p>
+        <div class="hero-ctas">
+          <button id="startNow" class="btn cta">ابدأ الآن</button>
+          <a href="diet.html" class="btn secondary">استكشف خطط الدايت</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://scontent.fcai20-2.fna.fbcdn.net/v/t39.30808-6/556540031_771952809090725_7173147613266391168_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Yvrjs_srrIkQ7kNvwGkFBr1&_nc_oc=Ado4CR5UyYqKkMsTumoEWZHNseswbeoJMWivWDdt5gRFIMqQ7qRUFK0c10Rf6N-gpVk&_nc_zt=23&_nc_ht=scontent.fcai20-2.fna&_nc_gid=J-1fPDmpim4fSZdSo0VfDg&_nc_ss=7b2a8&oh=00_Af46yXosGSf83D1bAfkFpkcWmFfLM7DlcdukGzoPdAyXXA&oe=6A1359F5" alt="coach"/>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a href="diet.html" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>الدايت</span></a>
+    <a href="workouts.html" class="nav-item"><i class="fa-solid fa-dumbbell"></i><span>التمارين</span></a>
+    <a href="chat.html" class="nav-item"><i class="fa-solid fa-comments"></i><span>الشات</span></a>
+    <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>التقدم</span></a>
+    <a href="subscriptions.html" class="nav-item"><i class="fa-solid fa-credit-card"></i><span>الاشتراكات</span></a>
+  </nav>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal"> 
+      <button class="close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+const $ = sel => document.querySelector(sel);
+function read(key){return JSON.parse(localStorage.getItem(key)||'[]')}
+function write(key,val){localStorage.setItem(key,JSON.stringify(val))}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('currentUser')||'null')}
+function saveUser(user){const users=read('yh_users');const idx=users.findIndex(u=>u.id===user.id);if(idx>=0){users[idx]=user;}else{users.push(user);}write('yh_users',users)}
+function getChatMessages(userId){return read('yh_messages').filter(m=>m.type==='chat'&&m.userId===userId).sort((a,b)=>a.id-b.id)}
+function sendChatMessage(userId,text){const messages=read('yh_messages');messages.push({id:Date.now(),type:'chat',userId,sender:'user',text,createdAt:new Date().toISOString()});write('yh_messages',messages)}
+function escapeHTML(str){return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\'/g,'&#39;')}
+
+function openModal(html) {
+  $('#modalContent').innerHTML = html;
+  $('#modalOverlay').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('#modalOverlay').classList.add('hidden');
+  $('#modalContent').innerHTML = '';
+}
+
+function showSignup() {
+  openModal(`
+    <h3>إنشاء حساب جديد</h3>
+    <form id="signupForm">
+      <input name="name" placeholder="الاسم" required />
+      <input name="phone" placeholder="رقم الهاتف" type="tel" required />
+      <input name="password" placeholder="كلمة السر" type="password" required />
+      <input name="confirmPassword" placeholder="تأكيد كلمة السر" type="password" required />
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" type="submit">إنشاء الحساب</button>
+        <button class="btn ghost" type="button" id="cancelSign">إلغاء</button>
+      </div>
+    </form>
+  `);
+
+  $('#cancelSign').addEventListener('click', closeModal);
+  $('#signupForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = fd.get('name').trim();
+    const phone = fd.get('phone').trim();
+    const password = fd.get('password');
+    const confirmPassword = fd.get('confirmPassword');
+    if (!name || !phone || !password || !confirmPassword) {
+      alert('الرجاء ملء جميع الحقول');
+      return;
+    }
+    if (password !== confirmPassword) {
+      alert('كلمة السر وتأكيدها غير متطابقين');
+      return;
+    }
+    const users = read('yh_users');
+    if (users.some(u => u.phone === phone)) {
+      alert('هذا الرقم مسجل بالفعل، الرجاء تسجيل الدخول');
+      return;
+    }
+    const user = {
+      id: Date.now(),
+      name,
+      phone,
+      password,
+      subscribed: false,
+      createdAt: new Date().toISOString()
+    };
+    users.push(user);
+    write('yh_users', users);
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    updateAuthButtons();
+    alert('تم إنشاء الحساب بنجاح');
+    closeModal();
+  });
+}
+
+function showLogin() {
+  openModal(`
+    <h3>تسجيل الدخول</h3>
+    <form id="loginForm">
+      <input name="phone" placeholder="رقم الهاتف" type="tel" required />
+      <input name="password" placeholder="كلمة السر" type="password" required />
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" type="submit">تسجيل دخول</button>
+        <button class="btn ghost" type="button" id="cancelLogin">إلغاء</button>
+      </div>
+    </form>
+    <p style="margin-top:12px;color:#ccc">لا تملك حسابًا؟ <button id="openSignupFromLogin" class="btn ghost" type="button">إنشاء حساب</button></p>
+  `);
+
+  $('#cancelLogin').addEventListener('click', closeModal);
+  $('#openSignupFromLogin').addEventListener('click', () => {
+    closeModal();
+    showSignup();
+  });
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const phone = fd.get('phone').trim();
+    const password = fd.get('password');
+    const users = read('yh_users');
+    const user = users.find(u => u.phone === phone && u.password === password);
+    if (!user) {
+      alert('رقم الهاتف أو كلمة السر خاطئ');
+      return;
+    }
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    updateAuthButtons();
+    alert('تم تسجيل الدخول بنجاح');
+    closeModal();
+  });
+}
+
+function showAccount() {
+  const user = getCurrentUser();
+  if (!user) {
+    showLogin();
+    return;
+  }
+  openModal(`
+    <h3>بيانات حسابي</h3>
+    <div style="margin-bottom:18px">
+      <p><strong>الاسم:</strong> ${escapeHTML(user.name)}</p>
+      <p><strong>الهاتف:</strong> ${escapeHTML(user.phone)}</p>
+    </div>
+    <form id="accountForm">
+      <input name="currentPassword" placeholder="كلمة السر الحالية" type="password" required />
+      <input name="newPassword" placeholder="كلمة السر الجديدة" type="password" required />
+      <input name="confirmPassword" placeholder="تأكيد كلمة السر الجديدة" type="password" required />
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn primary" type="submit">تحديث الباسورد</button>
+        <button class="btn ghost" type="button" id="closeAccount">إغلاق</button>
+      </div>
+    </form>
+  `);
+
+  $('#closeAccount').addEventListener('click', closeModal);
+  $('#accountForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const currentPassword = fd.get('currentPassword');
+    const newPassword = fd.get('newPassword');
+    const confirmPassword = fd.get('confirmPassword');
+    if (currentPassword !== user.password) {
+      alert('كلمة السر الحالية غير صحيحة');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      alert('تأكيد كلمة السر غير مطابق');
+      return;
+    }
+    if (!newPassword) {
+      alert('الرجاء إدخال كلمة سر جديدة');
+      return;
+    }
+    const users = read('yh_users');
+    const idx = users.findIndex(u => u.id === user.id);
+    if (idx >= 0) {
+      users[idx].password = newPassword;
+      write('yh_users', users);
+      const updatedUser = { ...user, password: newPassword };
+      localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+      alert('تم تحديث كلمة السر بنجاح');
+      closeModal();
+    }
+  });
+}
+
+function logout() {
+  localStorage.removeItem('currentUser');
+  updateAuthButtons();
+  alert('تم تسجيل الخروج');
+}
+
+function updateAuthButtons() {
+  const current = getCurrentUser();
+  $('#loginBtn').classList.toggle('hidden', !!current);
+  $('#signupBtn').classList.toggle('hidden', !!current);
+  $('#accountBtn').classList.toggle('hidden', !current);
+  $('#logoutBtn').classList.toggle('hidden', !current);
+}
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'closeModal') closeModal();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('#signupBtn') && $('#signupBtn').addEventListener('click', showSignup);
+  $('#startNow') && $('#startNow').addEventListener('click', showSignup);
+  $('#loginBtn') && $('#loginBtn').addEventListener('click', showLogin);
+  $('#accountBtn') && $('#accountBtn').addEventListener('click', showAccount);
+  $('#logoutBtn') && $('#logoutBtn').addEventListener('click', logout);
+  $('#headerChatBtn') && $('#headerChatBtn').addEventListener('click', () => { location.href = 'chat.html'; });
+  $('#modalOverlay') && $('#modalOverlay').addEventListener('click', e => {
+    if (e.target.id === 'modalOverlay') closeModal();
+  });
+  updateAuthButtons();
+});
+  </script>
+</body>
+</html>

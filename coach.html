@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لوحة الكابتن - رفع التمارين</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl" class="admin">
+  <header class="top-header">
+    <div class="auth">
+      <a class="logo">لوحة الكابتن</a>
+    </div>
+  </header>
+  <nav class="admin-nav">
+    <a href="coach.html" class="active">الرئيسية</a>
+    <a href="coach-users.html">المستخدمين</a>
+    <a href="coach-workouts.html">التمارين</a>
+    <a href="coach-diets.html">الدايت</a>
+    <a href="coach-payments.html">صور التحويل</a>
+    <a href="coach-chat.html">الشات</a>
+    <a href="index.html">العودة للرئيسية</a>
+  </nav>
+
+  <main class="dashboard container">
+    <section class="card">
+      <h2>مرحبا بك في لوحة الكابتن</h2>
+      <p>اختر صفحة من الأعلى لإدارة المستخدمين والتمارين والتحويلات والشات.</p>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>المستخدمين</h3>
+          <p>عرض قائمة العملاء وإدارة الاشتراكات وخطط الدايت.</p>
+          <a class="btn primary" href="coach-users.html">اذهب للمستخدمين</a>
+        </article>
+        <article class="card">
+          <h3>الدايت</h3>
+          <p>أنشئ خطط دايت واختَرها لكل عميل من صفحة المستخدمين.</p>
+          <a class="btn primary" href="coach-diets.html">اذهب للدايت</a>
+        </article>
+        <article class="card">
+          <h3>التمارين</h3>
+          <p>أضف أو احذف التمارين التي يراها المشتركين.</p>
+          <a class="btn primary" href="coach-workouts.html">اذهب للتمارين</a>
+        </article>
+        <article class="card">
+          <h3>صور التحويل</h3>
+          <p>راجع صور الحوالات المقدمة من العملاء.</p>
+          <a class="btn primary" href="coach-payments.html">اذهب للتحويلات</a>
+        </article>
+        <article class="card">
+          <h3>الشات</h3>
+          <p>تواصل مع العملاء مباشرة وسجل ردود الكابتن.</p>
+          <a class="btn primary" href="coach-chat.html">اذهب للشات</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="users" class="card">
+      <h2>المستخدمين</h2>
+      <div id="usersList"></div>
+    </section>
+
+    <section id="workouts" class="card">
+      <h2>التمارين</h2>
+      <form id="addWorkoutForm">
+        <input placeholder="اسم التمرين" id="w-name" />
+        <input placeholder="رابط فيديو YouTube" id="w-video" />
+        <input placeholder="الجولات" id="w-rounds" />
+        <input placeholder="التكرارات" id="w-reps" />
+        <textarea placeholder="وصف قصير" id="w-desc"></textarea>
+        <button class="btn" type="submit">إضافة تمرين</button>
+      </form>
+      <div id="workoutsList"></div>
+    </section>
+
+    <section id="payments" class="card">
+      <h2>صور التحويل</h2>
+      <div id="paymentsList"></div>
+    </section>
+
+    <section id="chat" class="card">
+      <h2 id="chatTitle">الشات مع العملاء</h2>
+      <div id="chatThread" class="chat-messages">
+        <p>اضغط على زر "عرض الشات" بجانب أي مستخدم لعرض المحادثة.</p>
+      </div>
+      <form id="adminChatForm" class="chat-footer">
+        <textarea id="adminReplyText" placeholder="اكتب رد الكابتن..."></textarea>
+        <button class="btn primary" type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

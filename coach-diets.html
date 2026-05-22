@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الدايت - لوحة الكابتن</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl" class="admin">
+  <header class="top-header">
+    <div class="auth"><a class="logo">لوحة الكابتن</a></div>
+  </header>
+  <nav class="admin-nav">
+    <a href="coach.html">الرئيسية</a>
+    <a href="coach-users.html">المستخدمين</a>
+    <a href="coach-workouts.html">التمارين</a>
+    <a href="coach-diets.html" class="active">الدايت</a>
+    <a href="coach-payments.html">صور التحويل</a>
+    <a href="coach-chat.html">الشات</a>
+    <a href="index.html">العودة للرئيسية</a>
+  </nav>
+
+  <main class="dashboard container">
+    <section class="card">
+      <h2>إدارة خطط الدايت</h2>
+      <p>أنشئ خطط دايت جديدة ثم عيّنها للعملاء من صفحة المستخدمين.</p>
+      <form id="addDietForm">
+        <input name="title" placeholder="اسم خطة الدايت" required />
+        <input name="calories" placeholder="السعرات اليومية" />
+        <textarea name="breakfast" placeholder="الإفطار"></textarea>
+        <textarea name="lunch" placeholder="الغداء"></textarea>
+        <textarea name="dinner" placeholder="العشاء"></textarea>
+        <textarea name="snacks" placeholder="الوجبات الخفيفة"></textarea>
+        <textarea name="notes" placeholder="ملاحظات إضافية"></textarea>
+        <button class="btn primary" type="submit">إضافة خطة دايت</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>الخطط الحالية</h2>
+      <div id="dietsList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
